@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elhmissi.fr/sitemap.xml

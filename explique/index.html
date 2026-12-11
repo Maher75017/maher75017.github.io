@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La formule pour π expliquée simplement · Maher EL HMISSI</title>
+<meta name="description" content="Une explication en français, sans prérequis, de la fraction continue π = 3 + 1/(7 + 2/(31 + …)) trouvée par ordinateur et démontrée par Maher EL HMISSI.">
+<link rel="canonical" href="https://elhmissi.fr/explique/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="La formule pour π expliquée simplement">
+<meta property="og:description" content="Une fraction continue pour π trouvée par ordinateur, démontrée, et expliquée sans prérequis.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://elhmissi.fr/explique/">
+<meta property="og:image" content="https://elhmissi.fr/img/fig1_generating_function_3d.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.1/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+
+<header class="wrap large top">
+  <a class="nom" href="../">Maher EL HMISSI</a>
+  <nav aria-label="Sommaire">
+    <a href="../"><span class="fr">Accueil</span><span class="en">Home</span></a>
+    <a href="../#demo"><span class="fr">Démo</span><span class="en">Demo</span></a>
+    <a href="./" aria-current="page"><span class="fr">Explication</span><span class="en">Explained</span></a>
+    <a href="../#contact">Contact</a>
+  </nav>
+  <div class="langue" role="group" aria-label="Langue / Language">
+    <button type="button" data-lang="fr" aria-pressed="true" aria-label="Français" title="Français">FR</button>
+    <button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English">EN</button>
+  </div>
+</header>
+
+<main>
+<section class="wrap large hero" aria-labelledby="t-hero">
+  <div class="feuille">
+    <div class="titre"><h1 id="t-hero">La formule pour π, expliquée simplement</h1></div>
+    <p class="histoire en">This page is written in French for a general audience. An English summary is on the <a href="../">home page</a>.</p>
+    <p class="histoire">Pas besoin d'être mathématicien : si vous savez ce qu'est une fraction et une boucle qui se répète, vous avez tout ce qu'il faut. Comptez une dizaine de minutes.</p>
+  </div>
+</section>
+
+<div class="wrap partie">
+  <nav class="sommaire" aria-label="Plan de la page">
+    <strong>Au programme</strong>
+    <ol>
+      <li><a href="#idee">L'idée en deux minutes</a></li>
+      <li><a href="#resultats">Ce que l'on a démontré</a></li>
+      <li><a href="#preuve">Comment marche la démonstration</a></li>
+      <li><a href="#pi">D'où sortent π et le 3</a></li>
+      <li><a href="#cousines">Les cousines de la formule</a></li>
+      <li><a href="#trouvee">Comment elle a été trouvée et vérifiée</a></li>
+      <li><a href="#questions">Questions fréquentes</a></li>
+      <li><a href="#plus">Pour aller plus loin</a></li>
+    </ol>
+  </nav>
+</div>
+
+<div class="wrap">
+
+<section class="partie" id="idee" aria-labelledby="t-idee">
+  <h2 id="t-idee">1. L'idée en deux minutes</h2>
+  <p>Une fraction continue, c'est un escalier de fractions. On part d'un nombre, on lui ajoute une fraction, dont le bas contient une autre fraction, qui en contient une autre, et ainsi de suite sans fin :</p>
+  <div class="tex-bloc" data-tex="\pi \;=\; 3+\cfrac{1}{7+\cfrac{2}{31+\cfrac{72}{69+\cfrac{450}{121+\cdots}}}}" data-display="1">π = 3 + 1/(7 + 2/(31 + 72/(69 + 450/(121 + ⋯))))</div>
+  <p>Les nombres de l'escalier ne sont pas choisis au hasard. Deux formules très simples les donnent, étage par étage :</p>
+  <ul>
+    <li>en bas : a(n) = 7n² + 17n + 7, ce qui donne 7, 31, 69, 121, 187, … ;</li>
+    <li>en haut : b(n) = 2n²(2n − 1)², ce qui donne 2, 72, 450, 1568, …</li>
+  </ul>
+  <div class="encart">
+    <p><strong>Pour un informaticien, c'est une boucle.</strong> On garde deux variables, p (le haut) et q (le bas). À chaque tour, on calcule les nouvelles valeurs à partir des deux précédentes. Le rapport q/p, ajouté à 3, se rapproche de π à chaque tour.</p>
+  </div>
+  <p>Chaque étage ajoute environ 0,9 décimale exacte de π. Après 1000 étages, plus de 900 décimales sont justes. Vous pouvez le voir en direct dans la <a href="../#demo">démonstration interactive</a>.</p>
+  <p>Mais calculer des décimales ne prouve rien : une coïncidence sur 900 chiffres resterait une coïncidence. Ce qui compte, c'est que la formule est <strong>démontrée</strong> : elle est exacte pour toujours, à l'infini.</p>
+</section>
+
+<section class="partie" id="resultats" aria-labelledby="t-resultats">
+  <h2 id="t-resultats">2. Ce que l'on a démontré</h2>
+  <ul class="theoremes">
+    <li>
+      <h3>La formule pour π</h3>
+      <p>L'escalier converge vraiment vers π, et l'on sait à quelle vitesse ses nombres grandissent. C'est le résultat principal.</p>
+    </li>
+    <li>
+      <h3>Le décalage de Cohen</h3>
+      <p>Le mathématicien Henri Cohen a eu l'idée de remplacer n par n + ½ dans les deux formules. On obtient un autre escalier, qui tombe cette fois sur un nombre contenant log(1 + √2) au lieu de π. La même méthode le démontre.</p>
+    </li>
+    <li>
+      <h3>Des nombres entiers cachés</h3>
+      <p>Les numérateurs de l'escalier, divisés par un nombre bien choisi, donnent toujours des entiers : 7, 146, 2082, 25244, … On divise par une factorielle énorme et il ne reste jamais de virgule. Vous pouvez <a href="../#entiers">le vérifier vous-même</a>.</p>
+    </li>
+    <li>
+      <h3>Une famille « facile », pour comparer</h3>
+      <p>La même recherche a trouvé deux formules pour des logarithmes. Elles font partie d'une famille infinie qui vient d'une méthode d'Euler (1748). Elles sont démontrées elles aussi, et servent de point de comparaison.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="partie" id="preuve" aria-labelledby="t-preuve">
+  <h2 id="t-preuve">3. Comment marche la démonstration</h2>
+  <p>L'astuce consiste à ne plus regarder les nombres un par un, mais à les ranger tous dans une seule « boîte » mathématique, puis à étudier la boîte. Voici les cinq étapes.</p>
+  <ol class="etapes">
+    <li><strong>La boucle.</strong> On part des nombres p et q calculés étage après étage. Ils grossissent très vite, à peu près comme une factorielle.</li>
+    <li><strong>On les calme.</strong> On divise p par un nombre bien choisi, (2n + 1)!/4ⁿ. On obtient 7, 146, 2082, … : des entiers, qui suivent une règle plus simple.</li>
+    <li><strong>On range toute la suite dans une boîte.</strong> Une « série génératrice » est une seule fonction qui contient toute la suite infinie, un peu comme un fichier compressé. Surprise : celle-ci a une formule exacte, avec des racines carrées.</li>
+    <li><strong>La boîte des dénominateurs, là où π apparaît.</strong> On fabrique la boîte des q à partir de celle des p, avec une recette classique (la « variation des constantes »). Elle contient une arctangente, la fonction des angles.</li>
+    <li class="cle"><strong>Le point d'explosion.</strong> Les deux boîtes « explosent » au même endroit, en z = 1/8, et de la même façon. Le rapport des deux explosions vaut exactement π − 3 : c'est la limite cherchée.</li>
+  </ol>
+  <div class="encart">
+    <p><strong>Pourquoi regarder l'explosion ?</strong> C'est une technique connue (l'analyse de singularité de Flajolet et Odlyzko) : l'endroit où une boîte explose, et la manière dont elle explose, disent à quelle vitesse ses nombres grandissent. Un peu comme deviner la taille d'un fichier en regardant comment il plante.</p>
+  </div>
+  <figure>
+    <img src="../img/fig1_generating_function_3d.png" width="1444" height="991" loading="lazy"
+         alt="Relief de la boîte des numérateurs : plat partout sauf un pic en z = 1/8.">
+    <figcaption>La boîte des numérateurs vue en relief. Elle est calme partout, sauf en un seul point du cercle : z = 1/8. C'est là que tout se joue.</figcaption>
+  </figure>
+</section>
+
+<section class="partie" id="pi" aria-labelledby="t-pi">
+  <h2 id="t-pi">4. D'où sortent π et le 3</h2>
+  <p>π n'est mis nulle part à la main. Il entre tout seul, par un angle de 45°.</p>
+  <p>L'arctangente répond à la question : « quelle pente donne quel angle ? ». Une pente de 1 correspond à un angle de 45°, qui s'écrit π/4 en mathématiques. Donc arctan 1 = π/4.</p>
+  <ul>
+    <li><strong>Au départ</strong>, la boîte des dénominateurs contient arctan 1, donc π/4. Pour qu'elle démarre à la bonne valeur, la formule doit retrancher une constante qui contient π et 3.</li>
+    <li><strong>Au point d'explosion</strong>, les arctangentes s'annulent. Il ne reste que cette constante, et le rapport des deux explosions vaut exactement π − 3.</li>
+  </ul>
+  <div class="encart"><p><strong>En une phrase :</strong> la fraction cache une arctangente ; au départ elle vaut l'angle de 45°, à l'arrivée elle s'efface, et il ne reste que π − 3.</p></div>
+</section>
+
+<section class="partie" id="cousines" aria-labelledby="t-cousines">
+  <h2 id="t-cousines">5. Les cousines de la formule</h2>
+  <h3>La cousine de Cohen</h3>
+  <p>En remplaçant n par n + ½, on obtient l'escalier 69 + 288/(193 + 3200/(373 + …)). La même machine que pour π fonctionne, avec un petit changement : l'arctangente est remplacée par sa cousine « hyperbolique », qui donne des logarithmes. C'est pour cela que log(1 + √2) remplace π.</p>
+  <div class="tex-bloc" data-tex="\frac{1}{5-4\sqrt{2}\,\log(1+\sqrt{2})} \;=\; 69+\cfrac{288}{193+\cfrac{3200}{373+\cdots}}" data-display="1">1/(5 − 4√2 log(1 + √2)) = 69 + 288/(193 + 3200/(373 + ⋯))</div>
+  <h3>Les entiers, comme chez Apéry</h3>
+  <p>Les nombres Πn = 4ⁿ p(n)/(2n + 1)! sont toujours entiers, et une suite compagne, dont le rapport avec eux tend vers π, est presque entière. C'est la même forme que dans la célèbre démonstration de Roger Apéry (1978) sur ζ(3). Soyons honnêtes : cela ne prouve rien de nouveau sur π. C'est une belle propriété de la formule, pas une révolution.</p>
+  <p>Ces entiers ont de gros facteurs premiers : 146 = 2 × 73, 2082 = 2 × 3 × 347, 25244 = 4 × 6311.</p>
+  <h3>Les formules d'Euler</h3>
+  <p>Les deux formules pour 2/ln(27/16) et 3/ln(1024/729) sortent d'une méthode d'Euler de 1748, qui transforme une somme simple en fraction continue. Elles sont « faciles » au sens où l'on sait d'où elles viennent, et c'est justement ce qui les rend utiles pour comparer.</p>
+</section>
+
+<section class="partie" id="trouvee" aria-labelledby="t-trouvee">
+  <h2 id="t-trouvee">6. Comment elle a été trouvée et vérifiée</h2>
+  <p>La formule est sortie d'une recherche sur carte graphique (GPU) : l'ordinateur a passé en revue un très grand nombre d'escaliers construits avec des formules simples, et a comparé chacun à des constantes connues comme π.</p>
+  <p>Comme pour des tests unitaires, la recherche a été contrôlée :</p>
+  <ul>
+    <li>des formules connues y étaient cachées, et elle devait les retrouver ;</li>
+    <li>de fausses constantes y étaient glissées, et elle ne devait jamais les « trouver » ;</li>
+    <li>une coïncidence sur quelques chiffres ne comptait qu'après vérification sur des centaines de chiffres.</li>
+  </ul>
+  <p>Ensuite, chaque calcul de la démonstration a été refait par ordinateur en arithmétique exacte, sans aucun arrondi. Les scripts sont publics.</p>
+</section>
+
+<section class="partie" id="questions" aria-labelledby="t-questions">
+  <h2 id="t-questions">7. Questions fréquentes</h2>
+  <dl class="faq">
+    <dt>Est-ce vraiment nouveau ?</dt>
+    <dd>La formule n'apparaît ni dans la liste de référence d'Henri Cohen, ni parmi les conjectures de la Ramanujan Machine, et Henri Cohen a écrit sur MathOverflow qu'il ne la connaissait pas. Si quelqu'un en connaît une trace plus ancienne, je l'ajouterai volontiers.</dd>
+    <dt>Est-ce que cela prouve que π est irrationnel ?</dt>
+    <dd>Non. On le sait depuis le XVIIIᵉ siècle, et cette fraction converge trop lentement pour en donner une nouvelle preuve.</dd>
+    <dt>À quoi ça sert ?</dt>
+    <dd>Pas à battre des records de décimales : les méthodes utilisées pour cela, comme la formule des frères Chudnovsky, gagnent environ 14 décimales par terme. C'est de la recherche fondamentale : une nouvelle identité, démontrée, qui relie π à une structure simple et inattendue.</dd>
+    <dt>Quel a été le rôle de l'intelligence artificielle ?</dt>
+    <dd>J'ai lancé la recherche et mené le projet. Claude (Anthropic) m'a aidé pour le code, les calculs formels et la rédaction. Chaque énoncé est vérifié par des scripts publics, et j'assume le contenu.</dd>
+    <dt>Peut-on tout vérifier soi-même ?</dt>
+    <dd>Oui. Le code, les démonstrations et les scripts de vérification sont sur <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3">GitHub</a>, et archivés sur <a href="https://doi.org/10.5281/zenodo.24485588">Zenodo</a>.</dd>
+  </dl>
+</section>
+
+<section class="partie" id="plus" aria-labelledby="t-plus">
+  <h2 id="t-plus">8. Pour aller plus loin</h2>
+  <ul>
+    <li><a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_proof_pi_fr.pdf">La démonstration complète, en français (PDF)</a></li>
+    <li><a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_integrality_fr.pdf">La note sur les nombres entiers, en français (PDF)</a></li>
+    <li><a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_proof_log_fr.pdf">La démonstration du décalage de Cohen, en français (PDF)</a></li>
+    <li><a href="https://mathoverflow.net/questions/518279">La discussion sur MathOverflow</a>, avec le commentaire d'Henri Cohen</li>
+    <li><a href="../">Retour à l'accueil</a>, avec la démonstration interactive</li>
+  </ul>
+</section>
+
+</div>
+</main>
+
+<footer class="wrap">
+  <p>© 2026 Maher EL HMISSI. Pour citer ce travail : <a href="https://doi.org/10.5281/zenodo.24855297">doi:10.5281/zenodo.24855297</a>.</p>
+</footer>
+</body>
+</html>

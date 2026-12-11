@@ -1,357 +1,298 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maher EL HMISSI: a new continued fraction for π, now a theorem</title>
-<meta name="description" content="1/(π − 3) = 7 + 2/(31 + 72/(69 + …)): a continued fraction for π found by a GPU search and proved in December 2026 by Maher EL HMISSI, IT consultant in Paris.">
-<meta property="og:title" content="A new continued fraction for π, now a theorem">
-<meta property="og:description" content="1/(π − 3) = 7 + 2/(31 + 72/(69 + …)), found by a GPU search and proved in December 2026. Maher EL HMISSI.">
+<title>Maher EL HMISSI · Une nouvelle formule pour π, démontrée</title>
+<meta name="description" content="π = 3 + 1/(7 + 2/(31 + 72/(69 + …))) : une fraction continue pour π trouvée par une recherche sur GPU et démontrée en décembre 2026 par Maher EL HMISSI.">
+<link rel="canonical" href="https://elhmissi.fr/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Une nouvelle formule pour π, démontrée">
+<meta property="og:description" content="π = 3 + 1/(7 + 2/(31 + 72/(69 + …))), trouvée par une recherche sur GPU et démontrée en décembre 2026. Maher EL HMISSI.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://elhmissi.fr/">
 <meta property="og:image" content="https://elhmissi.fr/img/fig1_generating_function_3d.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/stix-two-text@5.3.0/wght.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/stix-two-text@5.3.0/wght-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.1/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.1/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"></script>
-<style>
-  :root {
-    --paper: #f3f5f8;
-    --white: #ffffff;
-    --ink: #17253a;
-    --muted: #566275;
-    --blue: #1f4e79;
-    --blue-dark: #163a5b;
-    --hl: #fbe3a6;
-    --rule: #d6dce4;
-  }
-  html[lang="en"] .fr, html[lang="fr"] .en { display: none !important; }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "STIX Two Text Variable", "STIX Two Text", Georgia, serif;
-    font-size: 1.1875rem;
-    line-height: 1.6;
-    font-variant-numeric: lining-nums;
-  }
-  a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
-  a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
-  .wrap { max-width: 60rem; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem; }
-  section.part > p, section.part figure, .work, .theorems p, ol.timeline { max-width: 44rem; }
-
-  header.top { display: flex; justify-content: space-between; align-items: baseline;
-               gap: 1rem; flex-wrap: wrap; padding-top: 1.75rem; }
-  .who h1 { font-size: 1.25rem; font-weight: 620; margin: 0; letter-spacing: 0.01em; }
-  .who p { margin: 0.15rem 0 0; color: var(--muted); font-size: 1rem; max-width: 34rem; }
-  .lang { display: flex; gap: 0.25rem; font-size: 0.95rem; }
-  .lang button { font: inherit; color: var(--muted); background: none; border: 1px solid transparent;
-                 border-radius: 3px; padding: 0.1rem 0.5rem; cursor: pointer; }
-  .lang button[aria-pressed="true"] { color: var(--ink); border-color: var(--rule); background: var(--white); }
-
-  .hero { padding-top: 4.5rem; }
-  .hero h2 { font-size: 2.1rem; line-height: 1.2; font-weight: 500; margin: 0 0 1.75rem; max-width: 36ch; }
-  .formula { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0 0.5rem; }
-  .formula .katex-display { margin: 0; text-align: left; }
-  .formula .katex-display > .katex { text-align: left; font-size: 1.85em; }
-  .fallback { font-size: 1.4rem; }
-  .pattern { margin: 1.5rem 0 0; max-width: 40rem; }
-  .story { margin: 0.75rem 0 0; max-width: 40rem; }
-  .links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; align-items: center; margin-top: 1.75rem; }
-  .primary { display: inline-block; background: var(--blue); color: var(--white); text-decoration: none;
-             padding: 0.45rem 1rem; border-radius: 3px; font-weight: 560; }
-  .primary:hover { background: var(--blue-dark); }
-
-  .demo { max-width: 52rem; margin-top: 3.5rem; background: var(--white); border: 1px solid var(--rule); border-radius: 4px;
-          padding: 1.5rem 1.5rem 1.25rem; }
-  .demo h3 { margin: 0; font-size: 1.3rem; font-weight: 560; }
-  .demo p.hint { margin: 0.35rem 0 1.25rem; color: var(--muted); font-size: 1rem; }
-  .controls { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-  .controls label { white-space: nowrap; }
-  .controls output { display: inline-block; min-width: 2ch; font-variant-numeric: tabular-nums; font-weight: 600; }
-  input[type="range"] { flex: 1 1 14rem; accent-color: var(--blue); }
-  .play { font: inherit; font-size: 1rem; color: var(--blue); background: var(--white);
-          border: 1px solid var(--blue); border-radius: 3px; padding: 0.25rem 0.8rem; cursor: pointer; }
-  .play:hover { background: #eef3f8; }
-  .digits { margin-top: 1.25rem; display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem;
-            font-variant-numeric: tabular-nums; font-size: 1.02rem; line-height: 1.45; }
-  .digits .lbl { color: var(--muted); }
-  .digits .num { overflow-wrap: anywhere; word-break: break-all; }
-  .digits mark { background: var(--hl); color: inherit; padding: 0; }
-  .agree { margin: 1rem 0 0; }
-
-  section.part { margin-top: 5rem; }
-  section.part h2 { font-size: 1.6rem; line-height: 1.25; font-weight: 520; margin: 0 0 1rem; }
-  figure { margin: 1.5rem 0 0; }
-  figure img { width: 100%; height: auto; display: block; background: var(--white);
-               border: 1px solid var(--rule); border-radius: 4px; }
-  figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 1rem; }
-
-  .theorems { list-style: none; padding: 0; margin: 1.5rem 0 0; }
-  .theorems li + li { margin-top: 2.5rem; }
-  .theorems .tex { overflow-x: auto; overflow-y: hidden; }
-  .theorems .tex + .tex { margin-top: 1rem; }
-  .theorems .katex-display { margin: 0 0 0.75rem; text-align: left; }
-  .theorems .katex-display > .katex { text-align: left; font-size: 1.25em; }
-  .theorems p { margin: 0.25rem 0 0; }
-
-  ol.timeline { list-style: none; padding: 0; margin: 1.25rem 0 0; }
-  ol.timeline li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; }
-  ol.timeline li + li { margin-top: 0.85rem; }
-  ol.timeline time { color: var(--muted); font-variant-numeric: tabular-nums; }
-
-  .work { list-style: none; padding: 0; margin: 1.25rem 0 0; }
-  .work li + li { margin-top: 1.5rem; }
-  .work h3 { font-size: 1.15rem; font-weight: 600; margin: 0; }
-  .work p { margin: 0.25rem 0 0; }
-
-  .contact { list-style: none; padding: 0; margin: 1rem 0 0; }
-  .contact li + li { margin-top: 0.35rem; }
-
-  footer { margin-top: 5rem; padding: 1.5rem 0 3rem; border-top: 1px solid var(--rule);
-           color: var(--muted); font-size: 0.95rem; }
-
-  @media (max-width: 40rem) {
-    body { font-size: 1.0625rem; }
-    .hero { padding-top: 3rem; }
-    .hero h2 { font-size: 1.65rem; }
-    .formula .katex-display > .katex { font-size: 0.98em; }
-    .theorems .katex-display > .katex { font-size: 1.05em; }
-    .demo { padding: 1.1rem; }
-    .digits { grid-template-columns: 1fr; gap: 0.1rem; }
-    .digits .num { margin-bottom: 0.5rem; }
-    ol.timeline li { grid-template-columns: 1fr; gap: 0; }
-  }
-</style>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/site.js"></script>
 </head>
 <body>
 
-<header class="wrap top">
-  <div class="who">
-    <h1>Maher EL HMISSI</h1>
-    <p class="en">IT systems and software consultant in Paris. I like problems where a computer can check every case.</p>
-    <p class="fr">Consultant en systèmes informatiques et logiciel à Paris. J'aime les problèmes où un ordinateur peut vérifier tous les cas.</p>
-  </div>
-  <div class="lang" role="group" aria-label="Language / Langue">
-    <button type="button" data-lang="en" aria-pressed="true">English</button>
-    <button type="button" data-lang="fr" aria-pressed="false">Français</button>
+<header class="wrap large top">
+  <a class="nom" href="./">Maher EL HMISSI</a>
+  <nav aria-label="Sommaire">
+    <a href="#demo"><span class="fr">Démo</span><span class="en">Demo</span></a>
+    <a href="#entiers"><span class="fr">Les entiers</span><span class="en">The integers</span></a>
+    <a href="explique/"><span class="fr">Explication</span><span class="en">Explained (FR)</span></a>
+    <a href="#theoremes"><span class="fr">Théorèmes</span><span class="en">Theorems</span></a>
+    <a href="#travaux"><span class="fr">Travaux</span><span class="en">Work</span></a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="langue" role="group" aria-label="Langue / Language">
+    <button type="button" data-lang="fr" aria-pressed="true" aria-label="Français" title="Français">FR</button>
+    <button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English">EN</button>
   </div>
 </header>
 
 <main>
-<section class="wrap hero" aria-labelledby="t-hero">
-  <h2 id="t-hero"><span class="en">A new formula for π, now a theorem</span><span class="fr">Une nouvelle formule pour π, désormais un théorème</span></h2>
+<section class="wrap large hero" aria-labelledby="t-hero">
+  <div class="feuille">
+    <div class="titre"><h1 id="t-hero"><span class="fr">Une nouvelle formule pour π, trouvée par ordinateur et démontrée</span><span class="en">A new formula for π, found by computer and proved</span></h1></div>
 
-  <div class="formula" data-tex="\frac{1}{\pi-3} \;=\; 7+\cfrac{2}{31+\cfrac{72}{69+\cfrac{450}{121+\cfrac{1568}{187+\cdots}}}}" data-display="1">
-    <span class="fallback">1/(π − 3) = 7 + 2/(31 + 72/(69 + 450/(121 + 1568/(187 + ⋯))))</span>
-  </div>
-
-  <p class="pattern en">The whole numbers 7, 31, 69, 121, 187, … are a(n) = 7n² + 17n + 7, and the numerators 2, 72, 450, 1568, … are b(n) = 2n²(2n − 1)².</p>
-  <p class="pattern fr">Les entiers 7, 31, 69, 121, 187, … sont a(n) = 7n² + 17n + 7, et les numérateurs 2, 72, 450, 1568, … sont b(n) = 2n²(2n − 1)².</p>
-  <p class="story en">I found this continued fraction with a GPU search in November 2026 and proved it on 4 December 2026. Henri Cohen wrote on MathOverflow that he did not know it.</p>
-  <p class="story fr">J'ai trouvé cette fraction continue par une recherche sur GPU en novembre 2026, et je l'ai démontrée le 4 décembre 2026. Henri Cohen a écrit sur MathOverflow qu'il ne la connaissait pas.</p>
-
-  <div class="links">
-    <a class="primary en" href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_proof_pi.pdf">Read the proof (PDF)</a>
-    <a class="primary fr" href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_proof_pi_fr.pdf">Lire la démonstration (PDF)</a>
-    <a href="https://doi.org/10.5281/zenodo.24855297"><span class="en">Preprint on Zenodo</span><span class="fr">Prépublication sur Zenodo</span></a>
-    <a href="https://mathoverflow.net/questions/518279"><span class="en">Discussion on MathOverflow</span><span class="fr">Discussion sur MathOverflow</span></a>
-    <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3"><span class="en">Code and checks on GitHub</span><span class="fr">Code et vérifications sur GitHub</span></a>
-  </div>
-
-  <div class="demo" aria-labelledby="t-demo">
-    <h3 id="t-demo"><span class="en">Watch it converge</span><span class="fr">La voir converger</span></h3>
-    <p class="hint en">Move the slider. Your browser computes the fraction exactly, term by term, and compares it with 1/(π − 3). Each term adds about 0.9 correct digits.</p>
-    <p class="hint fr">Déplacez le curseur. Votre navigateur calcule la fraction exactement, terme après terme, et la compare à 1/(π − 3). Chaque terme ajoute environ 0,9 chiffre exact.</p>
-    <div class="controls">
-      <label for="terms"><span class="en">Terms:</span><span class="fr">Termes&nbsp;:</span> <output id="terms-out" for="terms">8</output></label>
-      <input type="range" id="terms" min="0" max="60" step="1" value="8">
-      <button type="button" class="play" id="play"><span class="en">Play 0 to 60</span><span class="fr">Lancer de 0 à 60</span></button>
+    <div class="formule" data-tex="\pi \;=\; 3+\cfrac{1}{7+\cfrac{2}{31+\cfrac{72}{69+\cfrac{450}{121+\cfrac{1568}{187+\cdots}}}}}" data-display="1">
+      <span class="secours">π = 3 + 1/(7 + 2/(31 + 72/(69 + 450/(121 + 1568/(187 + ⋯)))))</span>
     </div>
-    <div class="digits" aria-live="polite">
-      <span class="lbl"><span class="en">Fraction</span><span class="fr">Fraction</span></span>
-      <span class="num" id="conv">7.0625133…</span>
-      <span class="lbl">1/(π − 3)</span>
-      <span class="num" id="ref">7.0625133059…</span>
+
+    <p class="autrement fr">Autrement dit, 1/(π − 3) = 7 + 2/(31 + 72/(69 + …)). À chaque étage n, le nombre du bas vaut a(n) = 7n² + 17n + 7 (7, 31, 69, 121, 187, …) et celui du haut b(n) = 2n²(2n − 1)² (2, 72, 450, 1568, …).</p>
+    <p class="autrement en">In other words, 1/(π − 3) = 7 + 2/(31 + 72/(69 + …)). At each level n, the bottom number is a(n) = 7n² + 17n + 7 (7, 31, 69, 121, 187, …) and the top one is b(n) = 2n²(2n − 1)² (2, 72, 450, 1568, …).</p>
+    <p class="histoire fr">Je l'ai trouvée en novembre 2026 grâce à une recherche sur carte graphique (GPU), puis je l'ai démontrée le 4 décembre 2026. Le mathématicien Henri Cohen a écrit sur MathOverflow qu'il ne la connaissait pas.</p>
+    <p class="histoire en">I found it in November 2026 with a GPU search and proved it on 4 December 2026. The mathematician Henri Cohen wrote on MathOverflow that he did not know it.</p>
+
+    <div class="liens">
+      <a class="bouton plein fr" href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_proof_pi_fr.pdf">Lire la démonstration (PDF)</a>
+      <a class="bouton plein en" href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_proof_pi.pdf">Read the proof (PDF)</a>
+      <a class="bouton fr" href="explique/">La formule expliquée simplement</a>
+      <a class="bouton en" href="explique/">Plain explanation (in French)</a>
+      <a class="bouton" href="https://doi.org/10.5281/zenodo.24855297"><span class="fr">Prépublication (Zenodo)</span><span class="en">Preprint (Zenodo)</span></a>
+      <a class="bouton" href="https://mathoverflow.net/questions/518279"><span class="fr">Discussion sur MathOverflow</span><span class="en">MathOverflow discussion</span></a>
+      <a class="bouton" href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3"><span class="fr">Code et vérifications</span><span class="en">Code and checks</span></a>
     </div>
-    <p class="agree" id="agree"></p>
   </div>
 </section>
 
-<section class="wrap part" aria-labelledby="t-why">
-  <h2 id="t-why"><span class="en">Where π − 3 comes from</span><span class="fr">D'où vient π − 3</span></h2>
-  <p class="en">The proof turns the fraction into functions. After the normalisation 4ⁿ p(n)/(2n + 1)!, the generating function of the numerators is an explicit algebraic function. The denominators follow by variation of constants, with an arctangent. Singularity analysis at z = 1/8 then gives the limit. Each algebraic step is checked exactly by computer.</p>
-  <p class="fr">La démonstration transforme la fraction en fonctions. Après la normalisation 4ⁿ p(n)/(2n + 1)!, la série génératrice des numérateurs est une fonction algébrique explicite. Celle des dénominateurs s'obtient par variation des constantes, avec une arctangente. L'analyse de singularité en z = 1/8 donne ensuite la limite. Chaque étape algébrique est vérifiée exactement par ordinateur.</p>
+<section class="wrap partie" id="demo" aria-labelledby="t-demo">
+  <h2 id="t-demo"><span class="fr">Voir les décimales de π apparaître</span><span class="en">Watch the digits of π appear</span></h2>
+  <p class="fr">Déplacez le curseur. Votre navigateur calcule la fraction exactement, étage après étage, puis compare le résultat aux vraies décimales de π. Chaque étage ajoute environ 0,9 décimale exacte ; après 1000 étages, on dépasse 900 décimales.</p>
+  <p class="en">Move the slider. Your browser computes the fraction exactly, level by level, and compares the result with the true digits of π. Each level adds about 0.9 correct digits; after 1000 levels, more than 900 digits are correct.</p>
+  <div class="demo">
+    <div class="tete">
+      <div class="compteur" aria-live="polite">
+        <strong id="nb-justes">14</strong>
+        <span><span class="fr">décimales exactes</span><span class="en">correct digits</span></span>
+      </div>
+      <button type="button" class="bouton" id="lancer"><span class="fr">Lancer de 0 à 100</span><span class="en">Play 0 to 100</span></button>
+    </div>
+    <div class="reglage">
+      <label for="etages"><span class="fr">Étages&nbsp;:</span><span class="en">Levels:</span> <output id="etages-val" for="etages">10</output></label>
+      <input type="range" id="etages" min="0" max="100" step="1" value="10">
+    </div>
+    <p class="decimales"><span class="etiquette"><span class="fr">La fraction donne</span><span class="en">The fraction gives</span></span><span id="approx">3,14159…</span></p>
+    <p class="decimales"><span class="etiquette"><span class="fr">Le vrai π</span><span class="en">The true π</span></span><span id="vrai">3,14159…</span></p>
+    <svg class="courbe" id="courbe" viewBox="0 0 640 170" role="img" aria-labelledby="courbe-titre">
+      <title id="courbe-titre">Nombre de décimales exactes selon le nombre d'étages / Correct digits against the number of levels</title>
+      <line class="axe" x1="48" y1="140" x2="620" y2="140"></line>
+      <line class="axe" x1="48" y1="20" x2="48" y2="140"></line>
+      <polyline class="ligne" id="courbe-ligne" points=""></polyline>
+      <circle class="point" id="courbe-point" r="5" cx="48" cy="140"></circle>
+      <text x="48" y="160" text-anchor="middle">0</text>
+      <text x="620" y="160" text-anchor="end"><tspan class="fr">100 étages</tspan><tspan class="en">100 levels</tspan></text>
+      <text x="40" y="24" text-anchor="end">100</text>
+      <text x="40" y="144" text-anchor="end">0</text>
+      <text x="56" y="16"><tspan class="fr">décimales exactes</tspan><tspan class="en">correct digits</tspan></text>
+    </svg>
+  </div>
+</section>
+
+<section class="wrap partie" id="entiers" aria-labelledby="t-entiers">
+  <h2 id="t-entiers"><span class="fr">Des nombres entiers cachés dans la formule</span><span class="en">Whole numbers hidden in the formula</span></h2>
+  <p class="fr">En calculant la fraction étage par étage, on obtient des numérateurs p(n) qui grandissent très vite : 7, 219, 15615, … Divisés par (2n + 1)!/4ⁿ, ils donnent toujours un nombre entier : 7, 146, 2082, 25244, … C'est démontré (note du 8 décembre 2026). Choisissez n : votre navigateur fait la division exacte.</p>
+  <p class="en">Computing the fraction level by level gives numerators p(n) that grow very fast: 7, 219, 15615, … Divided by (2n + 1)!/4ⁿ, they always give a whole number: 7, 146, 2082, 25244, … This is proved (note of 8 December 2026). Pick n: your browser does the exact division.</p>
+  <div class="entiers">
+    <div class="reglage">
+      <label for="n-entier">n&nbsp;= <output id="n-entier-val" for="n-entier">12</output></label>
+      <input type="range" id="n-entier" min="0" max="200" step="1" value="12">
+    </div>
+    <p class="calcul"><span class="fr">Π</span><span class="en">Π</span><sub id="n-indice">12</sub> = 4<sup id="n-exposant">12</sup> × p(<span id="n-p">12</span>) ÷ <span id="n-fact">25</span>!</p>
+    <p class="entier" id="valeur-entier" aria-live="polite">…</p>
+    <ul class="verifs" id="verifs"></ul>
+  </div>
+</section>
+
+<section class="wrap partie" aria-labelledby="t-pourquoi">
+  <h2 id="t-pourquoi"><span class="fr">D'où vient π − 3 ?</span><span class="en">Where does π − 3 come from?</span></h2>
+  <p class="fr">La démonstration range toute la suite des nombres de la fraction dans une seule fonction, comme on compresse un fichier. Cette fonction a une formule exacte. Celle des dénominateurs s'en déduit et contient une arctangente, la fonction des angles : c'est par elle que π entre, car arctan 1 = π/4. Les deux fonctions « explosent » au même endroit, en z = 1/8, et le rapport de leurs explosions vaut exactement π − 3. Chaque étape algébrique est vérifiée par ordinateur, en arithmétique exacte.</p>
+  <p class="en">The proof packs the whole sequence of numbers of the fraction into one function, the way one compresses a file. That function has an exact formula. The one for the denominators follows from it and contains an arctangent, the function of angles: this is how π enters, since arctan 1 = π/4. Both functions "blow up" at the same point, z = 1/8, and the ratio of the two blow-ups is exactly π − 3. Each algebraic step is checked by computer in exact arithmetic.</p>
+  <p><a class="bouton" href="explique/"><span class="fr">Lire l'explication pas à pas</span><span class="en">Step-by-step explanation (in French)</span></a></p>
   <figure>
     <img src="img/fig1_generating_function_3d.png" width="1444" height="991" loading="lazy"
-         alt="Surface of log10 |G(z)| over the complex plane, flat except for one peak at z = 1/8 on the dashed circle |z| = 1/8.">
+         alt="Relief de log10 |G(z)| sur le plan complexe : plat partout sauf un pic en z = 1/8, sur le cercle pointillé |z| = 1/8.">
     <figcaption>
-      <span class="en">The generating function of the numerators, from the proof (height: log₁₀ |G(z)|). On the circle |z| = 1/8 its only singularity is at z = 1/8; comparing it with that of the denominators gives π − 3. <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3#figures">All figures</a></span>
-      <span class="fr">La série génératrice des numérateurs, tirée de la démonstration (hauteur : log₁₀ |G(z)|). Sur le cercle |z| = 1/8, sa seule singularité est en z = 1/8 ; la comparer à celle des dénominateurs donne π − 3. <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/README.fr.md#figures">Toutes les figures</a></span>
+      <span class="fr">La fonction qui contient tous les numérateurs, tirée de la démonstration (hauteur : log₁₀ |G(z)|). Sur le cercle |z| = 1/8, son seul point d'explosion est en z = 1/8 ; le comparer à celui des dénominateurs donne π − 3. <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/README.fr.md#figures">Toutes les figures</a></span>
+      <span class="en">The function that holds all the numerators, from the proof (height: log₁₀ |G(z)|). On the circle |z| = 1/8, its only singularity is at z = 1/8; comparing it with that of the denominators gives π − 3. <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3#figures">All figures</a></span>
     </figcaption>
   </figure>
 </section>
 
-<section class="wrap part" aria-labelledby="t-more">
-  <h2 id="t-more"><span class="en">Four companion theorems</span><span class="fr">Quatre théorèmes compagnons</span></h2>
-  <ul class="theorems">
+<section class="wrap partie" id="theoremes" aria-labelledby="t-theoremes">
+  <h2 id="t-theoremes"><span class="fr">Les théorèmes compagnons</span><span class="en">Companion theorems</span></h2>
+  <ul class="theoremes">
     <li>
-      <div class="tex" data-tex="\frac{1}{5-4\sqrt{2}\,\log(1+\sqrt{2})} \;=\; 69+\cfrac{288}{193+\cfrac{3200}{373+\cdots}}" data-display="1"><span class="fallback">1/(5 − 4√2 log(1 + √2)) = 69 + 288/(193 + 3200/(373 + ⋯))</span></div>
-      <p class="en">Henri Cohen suggested shifting n to n + ½ in the formula for π. The result, a continued fraction for log(1 + √2)/√2, is proved by the same method, with an inverse hyperbolic tangent in place of the arctangent (5 December 2026, <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_proof_log.pdf">proof</a>).</p>
-      <p class="fr">Henri Cohen a suggéré de remplacer n par n + ½ dans la formule pour π. Le résultat, une fraction continue pour log(1 + √2)/√2, est démontré par la même méthode, avec une tangente hyperbolique inverse à la place de l'arctangente (5 décembre 2026, <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_proof_log_fr.pdf">démonstration</a>).</p>
+      <h3><span class="fr">Le décalage suggéré par Henri Cohen</span><span class="en">The shift suggested by Henri Cohen</span></h3>
+      <div class="tex" data-tex="\frac{1}{5-4\sqrt{2}\,\log(1+\sqrt{2})} \;=\; 69+\cfrac{288}{193+\cfrac{3200}{373+\cdots}}" data-display="1"><span class="secours">1/(5 − 4√2 log(1 + √2)) = 69 + 288/(193 + 3200/(373 + ⋯))</span></div>
+      <p class="fr">En remplaçant n par n + ½ dans la formule pour π, on obtient une fraction continue pour log(1 + √2)/√2. Elle est démontrée par la même méthode, avec une tangente hyperbolique inverse à la place de l'arctangente (5 décembre 2026, <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_proof_log_fr.pdf">démonstration</a>).</p>
+      <p class="en">Replacing n by n + ½ in the formula for π gives a continued fraction for log(1 + √2)/√2. It is proved by the same method, with an inverse hyperbolic tangent in place of the arctangent (5 December 2026, <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_proof_log.pdf">proof</a>).</p>
     </li>
     <li>
-      <div class="tex" data-tex="\frac{2}{\ln(27/16)} \;=\; 4-\cfrac{4}{25-\cfrac{144}{66-\cdots}}" data-display="1"><span class="fallback">2/ln(27/16) = 4 − 4/(25 − 144/(66 − ⋯))</span></div>
-      <div class="tex" data-tex="\frac{3}{\ln(1024/729)} \;=\; 9-\cfrac{9}{55-\cfrac{324}{141-\cdots}}" data-display="1"><span class="fallback">3/ln(1024/729) = 9 − 9/(55 − 324/(141 − ⋯))</span></div>
-      <p class="en">Found by the same GPU search. They are the cases k = 2 and k = 3 of an infinite family that comes from Euler's continued fraction of a simple series (proved on 28 November 2026).</p>
-      <p class="fr">Trouvées par la même recherche sur GPU. Ce sont les cas k = 2 et k = 3 d'une famille infinie issue de la fraction continue d'Euler d'une série simple (démontrées le 28 novembre 2026).</p>
+      <h3><span class="fr">Les nombres entiers</span><span class="en">The whole numbers</span></h3>
+      <div class="tex" data-tex="\frac{4^n\,p_n}{(2n+1)!} \;\in\; \mathbb{Z} \qquad (7,\ 146,\ 2082,\ 25244,\ \dots)" data-display="1"><span class="secours">4ⁿ p(n)/(2n + 1)! = 7, 146, 2082, 25244, … sont des entiers</span></div>
+      <p class="fr">Les numérateurs p(n) des réduites, divisés par (2n + 1)!/4ⁿ, sont toujours des nombres entiers, avec une formule explicite. Une suite associée, dont le rapport avec ceux-ci tend vers π, n'a que des dénominateurs impairs jusqu'à 2n + 1 (8 décembre 2026, <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_integrality_fr.pdf">note</a>, <a href="https://doi.org/10.5281/zenodo.24971100">doi:10.5281/zenodo.24971100</a>).</p>
+      <p class="en">The numerators p(n) of the convergents, divided by (2n + 1)!/4ⁿ, are always whole numbers, with an explicit formula. A companion sequence, whose ratio to these tends to π, has only odd denominators up to 2n + 1 (8 December 2026, <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_integrality.pdf">note</a>, <a href="https://doi.org/10.5281/zenodo.24971100">doi:10.5281/zenodo.24971100</a>).</p>
     </li>
     <li>
-      <div class="tex" data-tex="\frac{4^n\,p_n}{(2n+1)!} \;\in\; \mathbb{Z} \qquad (7,\ 146,\ 2082,\ 25244,\ \dots)" data-display="1"><span class="fallback">4ⁿ p(n)/(2n + 1)! = 7, 146, 2082, 25244, … are integers</span></div>
-      <p class="en">In the formula for π, the numerators p(n) of the convergents, divided by (2n + 1)!/4ⁿ, are always whole numbers, with an explicit formula. A companion sequence, whose ratio to these tends to π, has only odd denominators up to 2n + 1 (8 December 2026, <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_integrality.pdf">note</a>, <a href="https://doi.org/10.5281/zenodo.24971100">doi:10.5281/zenodo.24971100</a>).</p>
-      <p class="fr">Dans la formule pour π, les numérateurs p(n) des réduites, divisés par (2n + 1)!/4ⁿ, sont toujours des nombres entiers, avec une formule explicite. Une suite associée, dont le rapport avec ceux-ci tend vers π, n'a que des dénominateurs impairs jusqu'à 2n + 1 (8 décembre 2026, <a href="https://github.com/Maher75017/new-theorem-1-over-pi-minus-3/blob/main/note/EL_HMISSI_integrality_fr.pdf">note</a>, <a href="https://doi.org/10.5281/zenodo.24971100">doi:10.5281/zenodo.24971100</a>).</p>
+      <h3><span class="fr">Une famille infinie, venue d'Euler</span><span class="en">An infinite family, going back to Euler</span></h3>
+      <div class="tex" data-tex="\frac{2}{\ln(27/16)} \;=\; 4-\cfrac{4}{25-\cfrac{144}{66-\cdots}}" data-display="1"><span class="secours">2/ln(27/16) = 4 − 4/(25 − 144/(66 − ⋯))</span></div>
+      <div class="tex" data-tex="\frac{3}{\ln(1024/729)} \;=\; 9-\cfrac{9}{55-\cfrac{324}{141-\cdots}}" data-display="1"><span class="secours">3/ln(1024/729) = 9 − 9/(55 − 324/(141 − ⋯))</span></div>
+      <p class="fr">Trouvées par la même recherche sur GPU. Ce sont les cas k = 2 et k = 3 d'une famille infinie qui vient de la fraction continue d'Euler pour une série simple (démontrées le 28 novembre 2026). Elles servent aussi de comparaison : la formule pour π, elle, ne semble pas venir de cette méthode facile.</p>
+      <p class="en">Found by the same GPU search. They are the cases k = 2 and k = 3 of an infinite family that comes from Euler's continued fraction for a simple series (proved on 28 November 2026). They also serve as a contrast: the formula for π does not seem to come from this easy method.</p>
     </li>
   </ul>
 </section>
 
-<section class="wrap part" aria-labelledby="t-time">
-  <h2 id="t-time"><span class="en">Timeline</span><span class="fr">Chronologie</span></h2>
-  <ol class="timeline">
-    <li><time datetime="2026-11-24"><span class="en">24 Nov 2026</span><span class="fr">24 nov. 2026</span></time>
-      <span><span class="en">Three formulas published on GitHub and Zenodo, each matching its value to about 220 digits.</span><span class="fr">Trois formules publiées sur GitHub et Zenodo, chacune exacte sur environ 220 chiffres.</span></span></li>
-    <li><time datetime="2026-11-28"><span class="en">28 Nov 2026</span><span class="fr">28 nov. 2026</span></time>
-      <span><span class="en">Question on MathOverflow. Henri Cohen does not know the formula for π and suggests the shift. The two formulas for logarithms are proved.</span><span class="fr">Question sur MathOverflow. Henri Cohen ne connaît pas la formule pour π et suggère le décalage. Les deux formules pour les logarithmes sont démontrées.</span></span></li>
-    <li><time datetime="2026-12-04"><span class="en">4 Dec 2026</span><span class="fr">4 déc. 2026</span></time>
-      <span><span class="en">The formula for π is proved.</span><span class="fr">La formule pour π est démontrée.</span></span></li>
-    <li><time datetime="2026-12-05"><span class="en">5 Dec 2026</span><span class="fr">5 déc. 2026</span></time>
-      <span><span class="en">Cohen's shift is proved, and the proof for π gets its own preprint record on Zenodo.</span><span class="fr">Le décalage de Cohen est démontré, et la démonstration pour π a sa propre prépublication sur Zenodo.</span></span></li>
-    <li><time datetime="2026-12-08"><span class="en">8 Dec 2026</span><span class="fr">8 déc. 2026</span></time>
-      <span><span class="en">The numbers 4ⁿ p(n)/(2n + 1)! from the formula for π are proved to be integers.</span><span class="fr">Les nombres 4ⁿ p(n)/(2n + 1)! de la formule pour π sont démontrés entiers.</span></span></li>
+<section class="wrap partie" aria-labelledby="t-chrono">
+  <h2 id="t-chrono"><span class="fr">Chronologie</span><span class="en">Timeline</span></h2>
+  <ol class="chrono">
+    <li><time datetime="2026-11-24"><span class="fr">24 nov. 2026</span><span class="en">24 Nov 2026</span></time>
+      <span><span class="fr">Trois formules publiées sur GitHub et Zenodo, chacune exacte sur environ 220 chiffres.</span><span class="en">Three formulas published on GitHub and Zenodo, each matching its value to about 220 digits.</span></span></li>
+    <li><time datetime="2026-11-28"><span class="fr">28 nov. 2026</span><span class="en">28 Nov 2026</span></time>
+      <span><span class="fr">Question sur MathOverflow. Henri Cohen ne connaît pas la formule pour π et suggère le décalage. Les deux formules pour les logarithmes sont démontrées.</span><span class="en">Question on MathOverflow. Henri Cohen does not know the formula for π and suggests the shift. The two formulas for logarithms are proved.</span></span></li>
+    <li><time datetime="2026-12-04"><span class="fr">4 déc. 2026</span><span class="en">4 Dec 2026</span></time>
+      <span><span class="fr">La formule pour π est démontrée.</span><span class="en">The formula for π is proved.</span></span></li>
+    <li><time datetime="2026-12-05"><span class="fr">5 déc. 2026</span><span class="en">5 Dec 2026</span></time>
+      <span><span class="fr">Le décalage de Cohen est démontré, et la démonstration pour π a sa propre prépublication sur Zenodo.</span><span class="en">Cohen's shift is proved, and the proof for π gets its own preprint record on Zenodo.</span></span></li>
+    <li><time datetime="2026-12-08"><span class="fr">8 déc. 2026</span><span class="en">8 Dec 2026</span></time>
+      <span><span class="fr">Les nombres 4ⁿ p(n)/(2n + 1)! de la formule pour π sont démontrés entiers.</span><span class="en">The numbers 4ⁿ p(n)/(2n + 1)! from the formula for π are proved to be integers.</span></span></li>
+    <li><time datetime="2026-12-11"><span class="fr">11 déc. 2026</span><span class="en">11 Dec 2026</span></time>
+      <span><span class="fr">Le site s'installe à sa propre adresse : elhmissi.fr.</span><span class="en">The site moves to its own address: elhmissi.fr.</span></span></li>
   </ol>
 </section>
 
-<section class="wrap part" aria-labelledby="t-hw">
-  <h2 id="t-hw"><span class="en">Exact floating point on hardware</span><span class="fr">Calcul flottant exact sur le matériel</span></h2>
-  <ul class="work">
+<section class="wrap partie" id="travaux" aria-labelledby="t-travaux">
+  <h2 id="t-travaux"><span class="fr">Mes autres travaux : le calcul exact sur le matériel</span><span class="en">Other work: exact floating point on hardware</span></h2>
+  <ul class="travaux">
     <li>
-      <h3><span class="en">erf in FP32 for Tenstorrent processors</span><span class="fr">erf en FP32 pour les processeurs Tenstorrent</span></h3>
-      <p class="en">At most 1 ULP on every input, down from 8, on Blackhole and Wormhole, checked exhaustively on a bit-exact model of the hardware. <a href="https://github.com/tenstorrent/tt-metal/pull/66809">Pull request #66809</a>, under review. <a href="https://github.com/Maher75017/tt-erf-fp32">Model, coefficients and logs</a>.</p>
-      <p class="fr">Au plus 1 ULP sur chaque entrée, contre 8 avant, sur Blackhole et Wormhole, vérifié exhaustivement sur un modèle bit à bit du matériel. <a href="https://github.com/tenstorrent/tt-metal/pull/66809">Pull request n° 66809</a>, en cours de relecture. <a href="https://github.com/Maher75017/tt-erf-fp32">Modèle, coefficients et journaux</a>.</p>
+      <h3><span class="fr">La fonction erf en FP32 pour les processeurs Tenstorrent</span><span class="en">erf in FP32 for Tenstorrent processors</span></h3>
+      <p class="fr">Au plus 1 ULP d'erreur sur chaque entrée, contre 8 avant, sur les puces Blackhole et Wormhole. Vérifié sur toutes les entrées possibles, avec un modèle bit à bit du matériel. <a href="https://github.com/tenstorrent/tt-metal/pull/66809">Pull request n° 66809</a>, en cours de relecture. <a href="https://github.com/Maher75017/tt-erf-fp32">Modèle, coefficients et journaux</a>.</p>
+      <p class="en">At most 1 ULP of error on every input, down from 8, on the Blackhole and Wormhole chips. Checked on every possible input, with a bit-exact model of the hardware. <a href="https://github.com/tenstorrent/tt-metal/pull/66809">Pull request #66809</a>, under review. <a href="https://github.com/Maher75017/tt-erf-fp32">Model, coefficients and logs</a>.</p>
     </li>
     <li>
-      <h3><span class="en">Correctly rounded exponentials</span><span class="fr">Exponentielles correctement arrondies</span></h3>
+      <h3><span class="fr">Des exponentielles correctement arrondies</span><span class="en">Correctly rounded exponentials</span></h3>
+      <p class="fr">Des exponentielles en simple précision correctement arrondies, et une recherche par programmation génétique sur GPU où chaque candidat est vérifié sur les 2³² entrées. <a href="https://github.com/Maher75017/exact-exp32">exact-exp32</a>.</p>
       <p class="en">Correctly rounded single-precision exponentials, and a GPU genetic-programming search in which every candidate is checked on all 2³² inputs. <a href="https://github.com/Maher75017/exact-exp32">exact-exp32</a>.</p>
-      <p class="fr">Exponentielles en simple précision correctement arrondies, et une recherche par programmation génétique sur GPU où chaque candidat est vérifié sur les 2³² entrées. <a href="https://github.com/Maher75017/exact-exp32">exact-exp32</a>.</p>
     </li>
   </ul>
 </section>
 
-<section class="wrap part" aria-labelledby="t-how">
-  <h2 id="t-how"><span class="en">How I work</span><span class="fr">Ma méthode</span></h2>
-  <p class="en">Exact or exhaustive verification, controls fixed in advance, negative results published. Tools: C/C++, CUDA (RTX 5090), Python, genetic programming. Code and analysis written with the help of Claude (Anthropic).</p>
-  <p class="fr">Vérification exacte ou exhaustive, contrôles fixés à l'avance, résultats négatifs publiés. Outils&nbsp;: C/C++, CUDA (RTX 5090), Python, programmation génétique. Code et analyses écrits avec l'aide de Claude (Anthropic).</p>
+<section class="wrap partie" aria-labelledby="t-methode">
+  <h2 id="t-methode"><span class="fr">Ma méthode</span><span class="en">How I work</span></h2>
+  <p class="fr">Je suis consultant en systèmes informatiques et logiciel à Paris, et j'aime les problèmes où un ordinateur peut vérifier tous les cas. Ma règle : vérification exacte ou exhaustive, contrôles fixés à l'avance, résultats négatifs publiés. Outils : C/C++, CUDA (RTX 5090), Python, programmation génétique. Code et analyses écrits avec l'aide de Claude (Anthropic) ; j'assume le contenu.</p>
+  <p class="en">I am an IT systems and software consultant in Paris, and I like problems where a computer can check every case. My rule: exact or exhaustive verification, controls fixed in advance, negative results published. Tools: C/C++, CUDA (RTX 5090), Python, genetic programming. Code and analysis written with the help of Claude (Anthropic); I take responsibility for the content.</p>
 </section>
 
-<section class="wrap part" aria-labelledby="t-contact">
+<section class="wrap partie" id="contact" aria-labelledby="t-contact">
   <h2 id="t-contact">Contact</h2>
-  <p class="en">For consulting work or a research collaboration:</p>
-  <p class="fr">Pour une mission de conseil ou une collaboration de recherche&nbsp;:</p>
-  <ul class="contact">
-    <li><span class="en">GitHub:</span><span class="fr">GitHub&nbsp;:</span> <a href="https://github.com/Maher75017">Maher75017</a></li>
-    <li><span class="en">MathOverflow:</span><span class="fr">MathOverflow&nbsp;:</span> <a href="https://mathoverflow.net/users/604328">Maher EL HMISSI</a></li>
+  <p class="fr">Pour une mission de conseil, une collaboration de recherche ou une question sur la formule :</p>
+  <p class="en">For consulting work, a research collaboration or a question about the formula:</p>
+  <ul>
+    <li>GitHub&nbsp;: <a href="https://github.com/Maher75017">Maher75017</a></li>
+    <li>MathOverflow&nbsp;: <a href="https://mathoverflow.net/users/604328">Maher EL HMISSI</a></li>
   </ul>
 </section>
 </main>
 
 <footer class="wrap">
-  <span class="en">© 2026 Maher EL HMISSI. All results are archived on Zenodo: <a href="https://doi.org/10.5281/zenodo.24485588">doi:10.5281/zenodo.24485588</a>.</span>
-  <span class="fr">© 2026 Maher EL HMISSI. Tous les résultats sont archivés sur Zenodo&nbsp;: <a href="https://doi.org/10.5281/zenodo.24485588">doi:10.5281/zenodo.24485588</a>.</span>
+  <p class="fr">© 2026 Maher EL HMISSI. Pour citer ce travail : <a href="https://doi.org/10.5281/zenodo.24855297">doi:10.5281/zenodo.24855297</a> (démonstration) ; tous les résultats sont archivés sur Zenodo : <a href="https://doi.org/10.5281/zenodo.24485588">doi:10.5281/zenodo.24485588</a>.</p>
+  <p class="en">© 2026 Maher EL HMISSI. To cite this work: <a href="https://doi.org/10.5281/zenodo.24855297">doi:10.5281/zenodo.24855297</a> (proof); all results are archived on Zenodo: <a href="https://doi.org/10.5281/zenodo.24485588">doi:10.5281/zenodo.24485588</a>.</p>
 </footer>
 
 <script>
 (function () {
-  // Language: saved choice, else the browser's language.
-  var root = document.documentElement;
-  function setLang(l) {
-    root.lang = l;
-    document.querySelectorAll('.lang button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.lang === l));
-    });
-    try { localStorage.setItem('lang', l); } catch (e) {}
-    update();
-  }
-  var saved = null;
-  try { saved = localStorage.getItem('lang'); } catch (e) {}
-  var start = saved || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
-
-  // Exact convergents p(n)/q(n) of the fraction, compared with 1/(π − 3).
-  // Decimals of 1/(π − 3) (computed with mpmath, 120 digits of working precision).
-  var REF = '0625133059310457697930051525705580427343100251455313339983168735559033375800560835039774759162439476';
-  var SHOWN = 64;
+  // Calculs exacts en entiers (BigInt) dans le navigateur du visiteur.
   function a(n) { return 7n * n * n + 17n * n + 7n; }
   function b(n) { var m = 2n * n - 1n; return 2n * n * n * m * m; }
-  function convergent(N) {
+  var MAX = 200;
+  // p(n), q(n) pour n = 0..MAX : p(-1) = 1, p(0) = 7, q(-1) = 0, q(0) = 1.
+  var P = [7n], Q = [1n];
+  (function () {
     var p0 = 1n, p1 = 7n, q0 = 0n, q1 = 1n;
-    for (var k = 1n; k <= BigInt(N); k++) {
+    for (var k = 1n; k <= BigInt(MAX); k++) {
       var p2 = a(k) * p1 + b(k) * p0, q2 = a(k) * q1 + b(k) * q0;
       p0 = p1; p1 = p2; q0 = q1; q1 = q2;
+      P.push(p1); Q.push(q1);
     }
-    return [p1, q1];
+  })();
+  function fr() { return window.siteLang ? window.siteLang() === 'fr' : true; }
+  function grouper(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202F'); }
+
+  // 1) Les décimales de π : la fraction donne 1/(π − 3) ≈ p/q, donc π ≈ 3 + q/p.
+  // 110 décimales de π (calculées avec mpmath).
+  var PI = '14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651';
+  var S = 100;
+  function justes(N) {
+    var d = ((Q[N] * 10n ** BigInt(S)) / P[N]).toString().padStart(S, '0');
+    var k = 0; while (k < S && d[k] === PI[k]) k++;
+    return [d, k];
   }
-  var slider = document.getElementById('terms');
-  var out = document.getElementById('terms-out');
-  var conv = document.getElementById('conv');
-  var ref = document.getElementById('ref');
-  var agree = document.getElementById('agree');
-  function update() {
-    if (!slider) return;
-    var N = Number(slider.value);
-    out.textContent = String(N);
-    var pq = convergent(N);
-    var s = ((pq[0] * 10n ** BigInt(SHOWN)) / pq[1]).toString();
-    var intPart = s.slice(0, s.length - SHOWN), dec = s.slice(-SHOWN);
-    var r = REF.slice(0, SHOWN), k = 0;
-    while (k < SHOWN && dec[k] === r[k]) k++;
-    conv.innerHTML = intPart + '.<mark>' + dec.slice(0, k) + '</mark>' + dec.slice(k) + '…';
-    ref.innerHTML = '7.<mark>' + r.slice(0, k) + '</mark>' + r.slice(k) + '…';
-    var fr = root.lang === 'fr';
-    var terms = fr ? (N <= 1 ? N + ' terme' : N + ' termes') : (N === 1 ? '1 term' : N + ' terms');
-    agree.textContent = fr
-      ? 'Après ' + terms + ', ' + (k <= 1 ? 'la première décimale est exacte' : 'les ' + k + ' premières décimales sont exactes') + '.'
-      : 'After ' + terms + ', the first ' + (k === 1 ? 'decimal agrees' : k + ' decimals agree') + '.';
+  var K = []; for (var N = 0; N <= 100; N++) K.push(justes(N)[1]);
+  var X = function (n) { return 48 + n * (572 / 100); }, Y = function (k) { return 140 - k * (120 / 100); };
+  document.getElementById('courbe-ligne').setAttribute('points', K.map(function (k, n) { return X(n).toFixed(1) + ',' + Y(k).toFixed(1); }).join(' '));
+
+  var curseur = document.getElementById('etages'), sortie = document.getElementById('etages-val');
+  var approx = document.getElementById('approx'), vrai = document.getElementById('vrai'), nb = document.getElementById('nb-justes');
+  var point = document.getElementById('courbe-point');
+  function majPi() {
+    var N = Number(curseur.value), r = justes(N), d = r[0], k = r[1], v = fr() ? ',' : '.';
+    sortie.textContent = String(N);
+    nb.textContent = String(k);
+    approx.innerHTML = '3' + v + '<mark>' + d.slice(0, k) + '</mark>' + d.slice(k, Math.min(S, k + 12)) + '…';
+    vrai.innerHTML = '3' + v + '<mark>' + PI.slice(0, k) + '</mark>' + PI.slice(k, Math.min(S, k + 12)) + '…';
+    point.setAttribute('cx', X(N).toFixed(1)); point.setAttribute('cy', Y(k).toFixed(1));
   }
-  slider.addEventListener('input', update);
-
-  var timer = null, playBtn = document.getElementById('play');
-  function stop() { clearInterval(timer); timer = null; playBtn.querySelector('.en').textContent = 'Play 0 to 60'; playBtn.querySelector('.fr').textContent = 'Lancer de 0 à 60'; }
-  playBtn.addEventListener('click', function () {
-    if (timer) { stop(); return; }
-    slider.value = 0; update();
-    playBtn.querySelector('.en').textContent = 'Stop';
-    playBtn.querySelector('.fr').textContent = 'Arrêter';
-    timer = setInterval(function () {
-      if (Number(slider.value) >= 60) { stop(); return; }
-      slider.value = Number(slider.value) + 1; update();
-    }, 160);
+  curseur.addEventListener('input', majPi);
+  var minuteur = null, lancer = document.getElementById('lancer');
+  function arreter() { clearInterval(minuteur); minuteur = null; lancer.querySelector('.fr').textContent = 'Lancer de 0 à 100'; lancer.querySelector('.en').textContent = 'Play 0 to 100'; }
+  lancer.addEventListener('click', function () {
+    if (minuteur) { arreter(); return; }
+    curseur.value = 0; majPi();
+    lancer.querySelector('.fr').textContent = 'Arrêter'; lancer.querySelector('.en').textContent = 'Stop';
+    minuteur = setInterval(function () {
+      if (Number(curseur.value) >= 100) { arreter(); return; }
+      curseur.value = Number(curseur.value) + 1; majPi();
+    }, 110);
   });
 
-  document.querySelectorAll('.lang button').forEach(function (btn) {
-    btn.addEventListener('click', function () { setLang(btn.dataset.lang); });
-  });
-  setLang(start);
+  // 2) Les entiers : Π(n) = 4^n p(n) / (2n + 1)!, division exacte.
+  var FACT = [1n]; for (var i = 1; i <= 2 * MAX + 1; i++) FACT.push(FACT[i - 1] * BigInt(i));
+  var cn = document.getElementById('n-entier'), cnv = document.getElementById('n-entier-val');
+  var val = document.getElementById('valeur-entier'), verifs = document.getElementById('verifs');
+  function majEntier() {
+    var n = Number(cn.value), num = 4n ** BigInt(n) * P[n], den = FACT[2 * n + 1];
+    var quo = num / den, reste = num % den, s = quo.toString();
+    cnv.textContent = String(n);
+    document.getElementById('n-indice').textContent = String(n);
+    document.getElementById('n-exposant').textContent = String(n);
+    document.getElementById('n-p').textContent = String(n);
+    document.getElementById('n-fact').textContent = String(2 * n + 1);
+    val.textContent = grouper(s);
+    var f = fr(), items = [];
+    items.push(f ? 'Reste de la division : ' + reste.toString() + ' (le résultat est bien un entier).'
+                 : 'Remainder of the division: ' + reste.toString() + ' (the result is a whole number).');
+    items.push(f ? 'Π' + toSub(n) + ' a ' + s.length + ' chiffre' + (s.length > 1 ? 's' : '') + ', et p(' + n + ') en a ' + P[n].toString().length + '.'
+                 : 'Π' + toSub(n) + ' has ' + s.length + ' digit' + (s.length > 1 ? 's' : '') + ', and p(' + n + ') has ' + P[n].toString().length + '.');
+    if (n >= 1) items.push(f ? (quo % 2n === 0n ? 'Ce nombre est pair.' : 'Ce nombre est impair.') : (quo % 2n === 0n ? 'This number is even.' : 'This number is odd.'));
+    verifs.innerHTML = items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+  }
+  function toSub(n) { return String(n).replace(/\d/g, function (c) { return '₀₁₂₃₄₅₆₇₈₉'[Number(c)]; }); }
+  cn.addEventListener('input', majEntier);
 
-  // Typeset the formulas once KaTeX has loaded; the plain-text versions stay if it does not.
-  window.addEventListener('load', function () {
-    if (!window.katex) return;
-    document.querySelectorAll('[data-tex]').forEach(function (el) {
-      try { katex.render(el.dataset.tex, el, { displayMode: el.dataset.display === '1', throwOnError: true }); }
-      catch (e) {}
-    });
-  });
+  document.addEventListener('langue', function () { majPi(); majEntier(); });
+  majPi(); majEntier();
 })();
 </script>
 </body>
