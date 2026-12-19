@@ -189,6 +189,11 @@
   <h2 id="t-travaux"><span class="fr">Mes autres travaux : le calcul exact sur le matériel</span><span class="en">Other work: exact floating point on hardware</span></h2>
   <ul class="travaux">
     <li>
+      <h3><span class="fr">La GELU exacte corrigée dans llama.cpp</span><span class="en">The exact GELU fixed in llama.cpp</span></h3>
+      <p class="fr">Le calcul <code>1 + erf(x)</code> s’annulait : en virgule flottante 32 bits la somme vaut exactement 1 en dessous de x = −5,54, et le résultat retombait à zéro, alors que la vraie valeur reste représentable jusqu’à −38,6. 23 635 726 entrées étaient fausses, la pire de 16 777 215 ULP. Trouvé par vérification exhaustive, corrigé pour 0,8 % de temps en plus sur processeur et rien sur GPU. <a href="https://github.com/ggml-org/llama.cpp/pull/35117">Pull request n° 35117</a>, intégrée le 19 décembre 2026.</p>
+      <p class="en">The expression <code>1 + erf(x)</code> cancelled: in 32-bit floating point the sum is exactly 1 below x = −5.54, so the result collapsed to zero while the true value is still representable down to −38.6. 23,635,726 inputs were wrong, the worst by 16,777,215 ULP. Found by exhaustive verification, fixed for 0.8 % added time on CPU and none on GPU. <a href="https://github.com/ggml-org/llama.cpp/pull/35117">Pull request #35117</a>, merged on 19 December 2026.</p>
+    </li>
+    <li>
       <h3><span class="fr">La fonction erf en FP32 pour les processeurs Tenstorrent</span><span class="en">erf in FP32 for Tenstorrent processors</span></h3>
       <p class="fr">Au plus 1 ULP d'erreur sur chaque entrée, contre 8 avant, sur les puces Blackhole et Wormhole. Vérifié sur toutes les entrées possibles, avec un modèle bit à bit du matériel. <a href="https://github.com/tenstorrent/tt-metal/pull/66809">Pull request n° 66809</a>, en cours de relecture. <a href="https://github.com/Maher75017/tt-erf-fp32">Modèle, coefficients et journaux</a>.</p>
       <p class="en">At most 1 ULP of error on every input, down from 8, on the Blackhole and Wormhole chips. Checked on every possible input, with a bit-exact model of the hardware. <a href="https://github.com/tenstorrent/tt-metal/pull/66809">Pull request #66809</a>, under review. <a href="https://github.com/Maher75017/tt-erf-fp32">Model, coefficients and logs</a>.</p>
